@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Além do Horizonte | Tutorial TVBox</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&family=Roboto+Mono:wght@400;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <nav class="navbar" aria-label="Navegação Principal">
+        <div class="logo">ALÉM DO <span>HORIZONTE</span></div>
+        <ul class="nav-links">
+            <li><a href="#inicio">Início</a></li>
+            <li><a href="#sobre">Projeto</a></li>
+            <li><a href="#tutorial">Tutorial</a></li>
+            <li><a href="#dados">Dados</a></li>
+            <li><a href="#equipe">Equipe</a></li>
+        </ul>
+    </nav>
+
+    <header id="inicio" class="hero-section retro-grid">
+        <div class="hero-content">
+            <h1>Explorando Novas <br><span class="neon-text">Fronteiras Tecnológicas</span></h1>
+            <p>Transformando hardware acessível em poderosas ferramentas de pesquisa com Armbian Linux.</p>
+            <a href="#tutorial" class="btn-primary">Acessar Tutorial</a>
+        </div>
+    </header>
+
+    <section id="sobre" class="container section-padding">
+        <h2 class="section-title">O Projeto</h2>
+        <div class="content-box">
+            <p>O <strong>Além do Horizonte</strong> é uma pesquisa acadêmica focada em investigar a viabilidade e otimização de sistemas baseados em hardware de baixo custo, especificamente TVBoxes. Nosso foco é o desenvolvimento de uma plataforma estável e eficiente utilizando Armbian Linux para processamento de dados e aplicações educacionais.</p>
+        </div>
+    </section>
+
+    <section id="tutorial" class="container section-padding">
+        <h2 class="section-title">Tutorial de Montagem</h2>
+        
+        <div class="tutorial-layout">
+            <aside class="sidebar-index">
+                <h3>Sumário</h3>
+                <nav aria-label="Navegação do Tutorial">
+                    <ul>
+                        <li><a href="#passo1">1. Instalação da Imagem</a></li>
+                        <li><a href="#passo1-1">1.1 Configuração de Arquivos</a></li>
+                        <li><a href="#passo2">2. Instalação Física</a></li>
+                        <li><a href="#passo3">3. Pós-instalação EMMC</a></li>
+                    </ul>
+                </nav>
+            </aside>
+
+            <article class="tutorial-content">
+                
+                <section id="passo1" class="tutorial-step">
+                    <h3>1-INSTALAÇÃO DA IMAGEM [cite: 2]</h3>
+                    <ul>
+                        <li>FORMATAR O PENDRIVE [cite: 3] / INSTALAR BALENA-ETCHER [cite: 3]</li>
+                        <li>BAIXAR A IMAGEM [cite: 4]</li>
+                        <li>BAIXAR O ARQUIVO DTB [cite: 5]</li>
+                        <li>BAIXAR OS ARQUIVOS: aml_autoscript [cite: 7], s905_autoscript [cite: 8]</li>
+                    </ul>
+                    <div class="info-box alert">
+                        <p><strong>Atenção:</strong> Para cada tipo de processador terá um tipo de imagem ARMBIAN. [cite: 9] (se atente pois mesmos modelos não necessariamente terão mesmo processador!) [cite: 10]</p>
+                    </div>
+                    <p><em>(Utilizando o balena-etcher não é necessário formatar o pendrive). [cite: 11]</em></p>
+                    <ol>
+                        <li>Abre balena-etcher e selecione a imagem baixada anteriormente ARMBIAN; Selecionar a unidade desejada de armazenamento (pendrive); [cite: 12]</li>
+                        <li>Começar o processo de instalação (flash!); [cite: 13]</li>
+                    </ol>
+                </section>
+
+                <section id="passo1-1" class="tutorial-step">
+                    <h3>1.1: Configuração de Arquivos</h3>
+                    <ul>
+                        <li>1.1: Entrar na pasta armbi_boot/dtb//amlogic; [cite: 14]</li>
+                        <li>1.2: Substituir o arquivo dtb pelo baixado; [cite: 15]</li>
+                        <li>1.3: Voltar para arm_boot e substituir os arquivos: aml_autoscript, s905_autoscript direto na pasta raiz: arm_boot; [cite: 16]</li>
+                        <li>1.4: Baixar arquivo disponibilizado pelo tutorial dentro da pasta raiz arm_boot: armbianEnv.txt; [cite: 17]</li>
+                    </ul>
+                    <p>1.5: Descobrir UUID com comando no terminal linux: [cite: 18]</p>
+                    <div class="terminal">
+                        <pre><code>sudo blkid</code></pre>
+                    </div>
+                    <p>verifique a linha: LABEL="armbi_root" e copie o código e substitua o UUID no arquivo armbianEnv.txt; [cite: 18]</p>
+                    <p>1.6: Remoção do pendrive com segurança; [cite: 19]</p>
+                </section>
+
+                <section id="passo2" class="tutorial-step">
+                    <h3>2-INSTALAÇÃO [cite: 20]</h3>
+                    <p>2.1: Conectar o pendrive na porta mais rápida (normalmente 3.0) e ligar a tvbox; [cite: 21]</p>
+                    <div class="info-box danger">
+                        <p><strong>OBS:</strong> Caso não funcione, a TV obrigatoriamente precisa estar desligada! [cite: 22] será necessário pressionar com um palito nas entradas RESET e UPDATE simultaneamente (necessário escutar o clique). [cite: 23] Em seguida, ligue a tvbox e mantenha pressionada as entradas por cerca de 10 segundos. [cite: 24] Remova da entrada RESET e espere a tela piscar, após isso retire também da entrada UPDATE. [cite: 25]</p>
+                    </div>
+                    <p>2.2: Ao ligar a tvbox, faça seu usuário e senha root. [cite: 26]</p>
+                    <p>2.3: Durante a primeira inicialização ira instalar o sistema Armbian no pendrive. Siga os passos conforme for pedido. [cite: 27] Nesta etapa será criado o usuário e senha root. Será necessário configurar o teclado e o time-zone. [cite: 28] Após a instalação siga os passos abaixo: [cite: 29]</p>
+                    <p>2.4: Abra o terminal e entre no repositório root: [cite: 30]</p>
+                    <div class="terminal">
+                        <pre><code>cd /root</code></pre>
+                    </div>
+                    <p>2.5: Instale o Armbian no pendrive: [cite: 32]</p>
+                    <div class="terminal">
+                        <pre><code>./install</code></pre>
+                    </div>
+                    <p>2.6: Essa instalação cria dua partições: EMMC e TVBOX. [cite: 33] 2.7: Monte um diretório para ponto de montagem temporário: [cite: 33]</p>
+                    <div class="terminal">
+                        <pre><code>cd /mnt
+mkdir pendrive
+mkdir tvbox
+mount /dev/sda1 /mnt/pendrive
+mount /dev/mmcblk22p1 /mnt/tvbox</code></pre>
+                    </div>
+                </section>
+
+                <section id="passo3" class="tutorial-step">
+                    <h3>3-Pós-Instalação EMMC</h3>
+                    <p>3.1: Após as duas pastas montadas acesse a tvbox e renomeie o arquivo emmc_autoscript com o comando. [cite: 41, 42]</p>
+                    <div class="terminal">
+                        <pre><code>mv emmc_autoscript emmc_autoscript.bkp</code></pre>
+                    </div>
+                    <p>3.2: Agora vá até a pasta pendrive e mova o arquivo S905_autoscript para a pasta tvbox, [cite: 44] renomeando para emmc_autoscript. Use o comando: [cite: 45]</p>
+                    <div class="terminal">
+                        <pre><code>mv s905_autoscript /mnt/tvbox/emmc_autoscript</code></pre>
+                    </div>
+                    <p>3.3: Para finalizar, navegue na pasta armbian.env.txt com o UUID da tvbox. Este codigo pode ser localizado executando o comando: [cite: 47]</p>
+                    <div class="terminal">
+                        <pre><code>sudo blkid</code></pre>
+                    </div>
+                    <p>3.4: Queremos o endereço do equipamento que é identificado: /dev/mmcblkp2/ [cite: 49, 50] 3.5: Sua etiqueta é "Root_Emmc", após copia o código UUID edite o arquivo armbian.env.txt com o comando: [cite: 51]</p>
+                    <div class="terminal">
+                        <pre><code>nano armbianEnv.txt</code></pre>
+                    </div>
+                    <p>3.6: Substitua o UUID na linha que inicia com rootdev=UUID=... Salve e feche. [cite: 53] Reinicie, se tudo correr como esperado a tvbox vai carregar armbian sem o pendrive. [cite: 54]</p>
+                    <p>Lembre-se! Desmontar os diretórios que montou em /mnt Basta digitar: [cite: 55]</p>
+                    <div class="terminal">
+                        <pre><code>umount "nome das pastas"</code></pre>
+                    </div>
+                    <p>3.7: Reinicie a TVBOX. [cite: 57]</p>
+                </section>
+            </article>
+        </div>
+    </section>
+
+    <section id="dados" class="container section-padding">
+        <h2 class="section-title">Dados da Pesquisa</h2>
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Métrica Analisada</th>
+                        <th>Sistema Original (Android)</th>
+                        <th>Sistema Armbian</th>
+                        <th>Ganho de Eficiência</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Uso de RAM (Repouso)</td>
+                        <td>850 MB</td>
+                        <td>210 MB</td>
+                        <td class="highlight-green">+ 75%</td>
+                    </tr>
+                    <tr>
+                        <td>Temperatura Média</td>
+                        <td>65°C</td>
+                        <td>52°C</td>
+                        <td class="highlight-green">- 20%</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section id="equipe" class="container section-padding">
+        <h2 class="section-title">A Equipe</h2>
+        <div class="team-grid">
+            <div class="team-member">
+                <div class="avatar"></div>
+                <h4>Membro 1</h4>
+                <p>Hardware & SO</p>
+            </div>
+            <div class="team-member">
+                <div class="avatar"></div>
+                <h4>Membro 2</h4>
+                <p>Pesquisa & Dados</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <h3>ALÉM DO HORIZONTE</h3>
+            <p>Projeto Acadêmico - 2026</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

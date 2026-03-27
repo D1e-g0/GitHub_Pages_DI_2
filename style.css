@@ -1,0 +1,409 @@
+/* --- Variáveis de Tema (Retrowave Dark) --- */
+:root {
+    --bg-dark: #0a0a16;
+    --bg-panel: #141428;
+    --neon-pink: #ff00ea;
+    --neon-blue: #00f0ff;
+    --neon-yellow: #fffb00;
+    --sunset-orange: #ff7300;
+    --text-main: #e0e0e0;
+    --grid-color: rgba(255, 0, 234, 0.15);
+    --terminal-bg: #05050a;
+    --terminal-text: #00ff00;
+}
+
+/* --- Reset e Configurações Globais --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth; /* Rolagem suave nativa */
+    scroll-padding-top: 80px; /* Evita que o cabeçalho cubra o título ao clicar no link */
+}
+
+body {
+    font-family: 'Open Sans', sans-serif;
+    color: var(--text-main);
+    background-color: var(--bg-dark);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+h1, h2, h3, h4 {
+    font-family: 'Montserrat', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.section-padding {
+    padding: 80px 20px;
+}
+
+/* --- Cabeçalho e Navegação --- */
+.navbar {
+    position: sticky;
+    top: 0;
+    background: rgba(10, 10, 22, 0.95);
+    backdrop-filter: blur(10px);
+    padding: 15px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 1000;
+    border-bottom: 2px solid var(--neon-pink);
+    box-shadow: 0 0 15px rgba(255, 0, 234, 0.3);
+}
+
+.logo {
+    color: white;
+    font-size: 1.5rem;
+    font-weight: 900;
+    letter-spacing: 2px;
+    text-shadow: 0 0 5px var(--neon-blue);
+}
+
+.logo span {
+    color: var(--neon-yellow);
+    text-shadow: 0 0 5px var(--neon-yellow);
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 25px;
+}
+
+.nav-links a {
+    color: var(--text-main);
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.nav-links a:hover, .nav-links a.active {
+    color: var(--neon-blue);
+    text-shadow: 0 0 8px var(--neon-blue);
+}
+
+/* --- Hero Section (Apresentação) --- */
+.hero-section {
+    height: 80vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background: linear-gradient(to bottom, #1a0b2e 0%, var(--bg-dark) 100%);
+    position: relative;
+    border-bottom: 3px solid var(--neon-blue);
+}
+
+.retro-grid::before {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 60%;
+    background-image: 
+        linear-gradient(var(--grid-color) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid-color) 1px, transparent 1px);
+    background-size: 40px 40px;
+    transform: perspective(600px) rotateX(70deg);
+    transform-origin: bottom;
+    z-index: 0;
+}
+
+.hero-section::after {
+    content: "";
+    position: absolute;
+    bottom: 5%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 250px;
+    height: 125px;
+    background: linear-gradient(to bottom, var(--neon-yellow), var(--neon-pink));
+    border-top-left-radius: 150px;
+    border-top-right-radius: 150px;
+    z-index: 0;
+    box-shadow: 0 0 60px var(--neon-pink);
+    opacity: 0.85;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+}
+
+.hero-content h1 {
+    font-size: 3.5rem;
+    margin-bottom: 20px;
+    color: white;
+}
+
+.neon-text {
+    color: transparent;
+    -webkit-text-stroke: 1px var(--neon-blue);
+    text-shadow: 0 0 15px var(--neon-blue);
+}
+
+.btn-primary {
+    display: inline-block;
+    background: transparent;
+    color: var(--neon-yellow);
+    border: 2px solid var(--neon-yellow);
+    padding: 12px 35px;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 4px;
+    margin-top: 25px;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 10px rgba(255, 251, 0, 0.2), inset 0 0 10px rgba(255, 251, 0, 0.1);
+}
+
+.btn-primary:hover, .btn-primary:focus {
+    background-color: var(--neon-yellow);
+    color: var(--bg-dark);
+    box-shadow: 0 0 25px var(--neon-yellow);
+    outline: none;
+}
+
+/* --- Estrutura Básica de Seções --- */
+.section-title {
+    text-align: center;
+    font-size: 2.2rem;
+    margin-bottom: 50px;
+    color: var(--sunset-orange);
+    text-shadow: 0 0 10px rgba(255, 115, 0, 0.4);
+}
+
+.content-box {
+    background: var(--bg-panel);
+    padding: 30px;
+    border-radius: 8px;
+    border: 1px solid rgba(255,255,255,0.1);
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+/* --- Layout do Tutorial --- */
+.tutorial-layout {
+    display: flex;
+    gap: 30px;
+    align-items: flex-start;
+}
+
+/* Sidebar / Menu Lateral */
+.sidebar-index {
+    flex: 1;
+    min-width: 260px;
+    position: sticky;
+    top: 100px;
+    background: var(--bg-panel);
+    padding: 25px;
+    border-radius: 8px;
+    border: 1px solid var(--neon-blue);
+    box-shadow: 0 0 20px rgba(0, 240, 255, 0.15);
+}
+
+.sidebar-index h3 {
+    color: var(--neon-pink);
+    margin-bottom: 20px;
+    font-size: 1.2rem;
+}
+
+.sidebar-index ul {
+    list-style: none;
+}
+
+.sidebar-index a {
+    text-decoration: none;
+    color: var(--text-main);
+    display: block;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    transition: all 0.3s;
+}
+
+.sidebar-index a:hover, .sidebar-index a.active-link {
+    color: var(--neon-blue);
+    padding-left: 12px;
+    text-shadow: 0 0 8px var(--neon-blue);
+    border-left: 3px solid var(--neon-blue);
+}
+
+/* Conteúdo do Tutorial */
+.tutorial-content {
+    flex: 3;
+    background: var(--bg-panel);
+    padding: 40px;
+    border-radius: 8px;
+    border: 1px solid #333;
+}
+
+.tutorial-step {
+    margin-bottom: 50px;
+}
+
+.tutorial-step h3 {
+    color: var(--neon-yellow);
+    margin-bottom: 20px;
+    border-bottom: 1px solid rgba(255, 251, 0, 0.2);
+    padding-bottom: 10px;
+}
+
+.tutorial-step ul, .tutorial-step ol {
+    margin-left: 20px;
+    margin-bottom: 20px;
+}
+
+.tutorial-step li {
+    margin-bottom: 8px;
+}
+
+/* Caixas de Alerta */
+.info-box {
+    padding: 15px 20px;
+    border-left: 4px solid;
+    margin: 25px 0;
+    background-color: rgba(255,255,255,0.05);
+    border-radius: 0 4px 4px 0;
+}
+
+.info-box.alert {
+    border-color: var(--neon-yellow);
+}
+
+.info-box.danger {
+    border-color: var(--neon-pink);
+}
+
+/* Terminal de Código */
+.terminal {
+    background-color: var(--terminal-bg);
+    color: var(--terminal-text);
+    font-family: 'Roboto Mono', monospace;
+    padding: 20px;
+    border-radius: 6px;
+    margin: 20px 0;
+    border: 1px solid #333;
+    position: relative;
+    overflow-x: auto;
+}
+
+.copy-btn {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    background: rgba(0, 255, 0, 0.1);
+    color: var(--terminal-text);
+    border: 1px solid var(--terminal-text);
+    padding: 6px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    font-family: 'Open Sans', sans-serif;
+    transition: all 0.2s;
+}
+
+.copy-btn:hover, .copy-btn:focus {
+    background: var(--terminal-text);
+    color: var(--terminal-bg);
+    outline: none;
+}
+
+/* --- Tabela de Dados --- */
+.table-container {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--bg-panel);
+    border: 1px solid var(--neon-pink);
+    border-radius: 8px;
+}
+
+th {
+    background: rgba(255, 0, 234, 0.15);
+    color: var(--neon-pink);
+    padding: 18px;
+    text-align: left;
+}
+
+td {
+    padding: 18px;
+    border-bottom: 1px solid #2a2a3a;
+}
+
+.highlight-green { 
+    color: #00ff00; 
+    text-shadow: 0 0 5px rgba(0, 255, 0, 0.5); 
+    font-weight: bold;
+}
+
+/* --- Equipe --- */
+.team-grid {
+    display: flex;
+    justify-content: center;
+    gap: 50px;
+    flex-wrap: wrap;
+}
+
+.team-member {
+    text-align: center;
+}
+
+.avatar {
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    margin: 0 auto 15px auto;
+    background-color: #2a2a3a; 
+    border: 3px solid var(--sunset-orange);
+    box-shadow: 0 0 15px rgba(255, 115, 0, 0.4);
+}
+
+/* --- Rodapé --- */
+footer {
+    background: #05050a;
+    text-align: center;
+    padding: 40px 20px;
+    border-top: 2px solid var(--sunset-orange);
+    color: #888;
+}
+
+/* --- Responsividade (Smartphones e Tablets) --- */
+@media (max-width: 850px) {
+    .tutorial-layout {
+        flex-direction: column;
+    }
+
+    .sidebar-index {
+        width: 100%;
+        position: static;
+        margin-bottom: 30px;
+    }
+
+    .nav-links {
+        display: none; /* Em versão mobile, seria ideal um menu hambúrguer */
+    }
+
+    .hero-content h1 {
+        font-size: 2.2rem;
+    }
+    
+    .tutorial-content {
+        padding: 20px;
+    }
+}
